@@ -50,9 +50,23 @@ ament_target_dependencies(drive
   mavros_msgs 
   geometry_msgs 
   nav_msgs
+  tf2
   )
 install(TARGETS
  drive
+ DESTINATION lib/${PROJECT_NAME})
+
+add_executable(drive_outdoor src/trov_drive_bridge_outdoor.cpp)
+ament_target_dependencies(drive_outdoor 
+  rclcpp 
+  std_msgs 
+  mavros_msgs 
+  geometry_msgs 
+  nav_msgs
+  tf2
+  )
+install(TARGETS
+ drive_outdoor
  DESTINATION lib/${PROJECT_NAME})
 
 add_executable(trov_teleop src/trov_teleop.cpp)
